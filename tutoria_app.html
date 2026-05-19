@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Caderno de Tutoria — FE1</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Spectral:wght@300;400;500;600&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --paper:#F3EDE1;--paper2:#F8F3E8;--card:#FCF9F1;--ink:#2B2520;
+  --muted:#7A7064;--line:#DDD0BA;--line2:#E8DDC9;
+  --accent:#B5532A;--accent-d:#984120;--accent-s:#F0E0D0;
+  --sage:#5E7A52;--sage-s:#E5ECDF;--amber:#C9962E;--amber-s:#FBF1DC;
+  --danger:#A03A2A;
+}
+body{font-family:'Spectral',Georgia,serif;color:var(--ink);
+  background:radial-gradient(900px 500px at 88% -8%,#EFE3CC 0,transparent 60%),
+    radial-gradient(700px 600px at -10% 110%,#ECE0C8 0,transparent 55%),var(--paper);
+  min-height:100vh;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,.disp{font-family:'Fraunces',Georgia,serif}
+button{font-family:inherit;cursor:pointer}
+input,textarea,select{font-family:inherit;color:var(--ink)}
+.wrap{display:flex;min-height:100vh}
+.side{width:312px;flex:none;border-right:1px solid var(--line);
+  background:linear-gradient(180deg,var(--paper2),var(--paper));
+  display:flex;flex-direction:column;position:sticky;top:0;height:100vh}
+.brand{padding:22px 22px 16px;border-bottom:1px solid var(--line)}
+.brand .kick{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);font-weight:600}
+.brand h1{font-size:23px;font-weight:600;line-height:1.15;margin-top:6px}
+.brand p{font-size:12.5px;color:var(--muted);margin-top:6px}
+.tpl-st{margin-top:12px;font-size:11.5px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.tpl-st.on{color:var(--sage)}
+.searchbox{padding:14px 16px;border-bottom:1px solid var(--line);position:relative}
+.searchbox input{width:100%;border:1px solid var(--line);background:var(--card);border-radius:10px;
+  padding:9px 12px 9px 32px;font-size:13.5px;outline:none}
+.searchbox input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-s)}
+.searchbox .si{position:absolute;left:25px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:14px}
+.roster{overflow-y:auto;flex:1;padding:8px}
+.serie-h{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);padding:14px 12px 6px;font-weight:600}
+.stud{width:100%;text-align:left;border:1px solid transparent;background:transparent;border-radius:10px;
+  padding:9px 11px;display:flex;align-items:center;gap:10px;cursor:pointer;color:var(--ink);transition:.13s;font-family:inherit}
+.stud:hover{background:var(--card);border-color:var(--line2)}
+.stud.on{background:var(--card);border-color:var(--accent);box-shadow:0 1px 0 var(--accent-s)}
+.stud .nm{flex:1;font-size:13.5px;line-height:1.2}
+.ring{--p:0;width:30px;height:30px;flex:none;border-radius:50%;
+  background:conic-gradient(var(--sage) calc(var(--p)*1%),var(--line2) 0);display:grid;place-items:center}
+.ring i{width:22px;height:22px;border-radius:50%;background:var(--card);display:grid;place-items:center;
+  font-size:9px;font-style:normal;color:var(--muted);font-weight:600}
+.ring.full i{color:var(--sage)}
+.side-foot{padding:10px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
+.main{flex:1;min-width:0;display:flex;flex-direction:column}
+.topbar{position:sticky;top:0;z-index:20;background:rgba(248,243,232,.92);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);padding:16px 30px}
+.topbar .row{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.topbar h2{font-size:24px;font-weight:600}
+.topbar .meta{font-size:13px;color:var(--muted)}
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;
+  background:var(--accent-s);color:var(--accent-d);padding:3px 9px;border-radius:999px}
+.save{margin-left:auto;font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.pbar{height:7px;background:var(--line2);border-radius:999px;margin-top:13px;overflow:hidden}
+.pbar i{display:block;height:100%;background:linear-gradient(90deg,var(--sage),#7C9A6E);border-radius:999px;transition:width .35s ease}
+.steps{display:flex;gap:6px;padding:12px 30px 0;flex-wrap:wrap}
+.step{font-size:12px;border:1px solid var(--line);background:var(--card);color:var(--muted);
+  border-radius:999px;padding:6px 13px;display:flex;align-items:center;gap:7px;transition:.13s}
+.step:hover{border-color:var(--accent);color:var(--ink)}
+.step.on{background:var(--ink);color:var(--paper2);border-color:var(--ink)}
+.step .dot{width:16px;height:16px;border-radius:50%;background:var(--line2);display:grid;
+  place-items:center;font-size:9px;color:var(--muted);font-weight:700}
+.step.on .dot{background:var(--accent);color:#fff}
+.step.done .dot{background:var(--sage);color:#fff}
+.content{padding:26px 30px 130px;max-width:920px}
+.sec-head{margin-bottom:20px}
+.sec-head h3{font-size:21px;font-weight:600}
+.sec-head p{font-size:13.5px;color:var(--muted);margin-top:5px;line-height:1.5}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:14px}
+.flabel{font-size:13px;font-weight:600;color:var(--ink);display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.flabel .actions{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+input.tin,textarea.tin{width:100%;border:1px solid var(--line);background:var(--paper2);border-radius:9px;
+  padding:10px 12px;font-size:14px;outline:none;resize:vertical;line-height:1.55}
+input.tin:focus,textarea.tin:focus{border-color:var(--accent);background:var(--card);box-shadow:0 0 0 3px var(--accent-s)}
+textarea.tin{min-height:90px}
+.triple{display:grid;gap:8px}
+.triple .tnum{display:flex;align-items:center;gap:9px}
+.triple .tnum b{width:22px;height:22px;flex:none;border-radius:6px;background:var(--accent-s);color:var(--accent-d);
+  display:grid;place-items:center;font-size:11px;font-family:'Fraunces',serif;font-weight:600}
+.btn{font-size:13px;font-weight:600;border-radius:9px;padding:8px 15px;border:1px solid var(--line);
+  background:var(--card);color:var(--ink);display:inline-flex;align-items:center;gap:7px;transition:.13s}
+.btn:hover{border-color:var(--accent)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.acc{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.acc:hover{background:var(--accent-d);border-color:var(--accent-d)}
+.btn.ai{border-color:var(--amber);color:var(--accent-d);background:var(--amber-s);padding:5px 10px;font-size:12px}
+.btn.ai:hover{background:#F6E6C4}
+.btn.gh{background:transparent;border-color:transparent;color:var(--muted)}
+.btn.gh:hover{color:var(--accent)}
+.btn.sm{padding:5px 10px;font-size:11.5px}
+.btn.sage{background:var(--sage);border-color:var(--sage);color:#fff}
+.btn.sage:hover{background:#496543;border-color:#496543}
+.btn.danger{color:var(--danger);border-color:var(--line)}
+.btn.danger:hover{border-color:var(--danger);background:#FBEDE9}
+.navrow{position:fixed;bottom:0;left:312px;right:0;background:rgba(248,243,232,.95);backdrop-filter:blur(8px);
+  border-top:1px solid var(--line);padding:13px 30px;display:flex;align-items:center;gap:10px;z-index:25;flex-wrap:wrap}
+.quick{background:linear-gradient(135deg,var(--amber-s),var(--card));border:1px solid var(--amber);
+  border-radius:14px;padding:18px 20px;margin-bottom:18px}
+.quick h4{font-size:15px;font-weight:600;display:flex;align-items:center;gap:8px}
+.quick p{font-size:12.5px;color:var(--muted);margin:6px 0 11px;line-height:1.5}
+.modal-bg{position:fixed;inset:0;background:rgba(43,37,32,.45);backdrop-filter:blur(3px);z-index:60;
+  display:grid;place-items:center;padding:20px}
+.modal{background:var(--card);border:1px solid var(--line);border-radius:16px;width:600px;max-width:100%;
+  max-height:90vh;overflow-y:auto;padding:24px}
+.modal h3{font-size:18px;font-weight:600;display:flex;align-items:center;gap:9px}
+.modal p.sub{font-size:12.5px;color:var(--muted);margin:6px 0 16px;line-height:1.5}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{font-size:11.5px;border:1px solid var(--line);background:var(--paper2);border-radius:999px;
+  padding:5px 11px;color:var(--muted);transition:.12s}
+.chip:hover{border-color:var(--accent);color:var(--accent-d);background:var(--card)}
+.chip-h{font-size:11px;color:var(--muted);margin-bottom:5px;letter-spacing:.04em}
+.grid-tbl{width:100%;border-collapse:collapse;font-size:12.5px}
+.grid-tbl th{text-align:center;font-weight:600;color:var(--muted);padding:8px 6px;border-bottom:1px solid var(--line);
+  font-size:11px;letter-spacing:.04em}
+.grid-tbl td{padding:5px 5px;border-bottom:1px solid var(--line2)}
+.grid-tbl td.cn{font-weight:600;font-size:12px;white-space:nowrap;padding-right:10px;font-family:'Spectral',serif}
+.grid-tbl input{width:100%;border:1px solid var(--line);background:var(--paper2);border-radius:7px;
+  padding:7px 8px;text-align:center;font-size:13px;outline:none}
+.grid-tbl input:focus{border-color:var(--accent);background:var(--card);box-shadow:0 0 0 3px var(--accent-s)}
+.empty{display:grid;place-items:center;min-height:80vh;text-align:center;padding:40px}
+.empty .ic{width:64px;height:64px;border-radius:18px;background:var(--accent-s);display:grid;place-items:center;
+  color:var(--accent);margin-bottom:18px;font-size:30px}
+.empty h2{font-size:26px;font-weight:600}
+.empty p{font-size:14px;color:var(--muted);margin-top:8px;max-width:480px;line-height:1.6}
+.banner{background:var(--amber-s);border:1px solid var(--amber);color:var(--accent-d);
+  font-size:12.5px;padding:10px 14px;border-radius:10px;margin:14px 30px 0;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.banner.ok{background:var(--sage-s);border-color:var(--sage);color:#3F5A36}
+.menutoggle{display:none}
+@media (max-width:880px){
+  .side{position:fixed;z-index:50;left:0;top:0;transform:translateX(-100%);transition:.25s;box-shadow:0 0 40px rgba(0,0,0,.2)}
+  .side.open{transform:translateX(0)}
+  .menutoggle{display:inline-flex}
+  .navrow{left:0;padding:11px 14px}
+  .content{padding:22px 18px 150px}
+  .topbar{padding:14px 18px}
+  .steps{padding:12px 18px 0}
+  .banner{margin:14px 18px 0}
+}
+@media print{
+  .side,.topbar .save,.steps,.navrow,.menutoggle,.btn,.banner{display:none!important}
+  body{background:#fff}
+  .content{padding:0;max-width:100%}
+  .card{break-inside:avoid;border-color:#ccc}
+}
+.spin{animation:sp 1s linear infinite;display:inline-block}
+@keyframes sp{to{transform:rotate(360deg)}}
+.dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--muted)}
+.dot.on{background:var(--sage)}
+.popmenu{position:absolute;background:var(--card);border:1px solid var(--line);border-radius:10px;
+  padding:6px;box-shadow:0 8px 28px rgba(43,37,32,.18);z-index:40;min-width:200px}
+.popmenu button{display:block;width:100%;text-align:left;background:transparent;border:none;padding:8px 11px;
+  border-radius:7px;font-size:13px;color:var(--ink)}
+.popmenu button:hover{background:var(--paper2)}
+.def-grp{border:1px solid var(--line2);border-radius:10px;padding:14px;margin-bottom:12px;background:var(--paper2)}
+.def-grp h4{font-size:13px;font-weight:600;margin-bottom:8px;display:flex;align-items:center;gap:7px}
+</style>
+</head>
+<body>
+<div id="root" style="padding:60px 20px;text-align:center;color:#7A7064;font-family:Georgia,serif">
+  Carregando o Caderno de Tutoria…
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js" crossorigin></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js" crossorigin></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.24.7/babel.min.js"></script>
+<script type="text/babel" data-presets="react">
+const {useState,useEffect,useRef,useCallback,useMemo,Fragment} = React;
+
+/* ================== ÍCONES (SVG inline, leves) ================== */
+const SvgIcon = ({d,size=14,fill="none",stroke="currentColor",sw=2,extra})=>(
+  <svg width={size} height={size} viewBox="0 0 24 24" fill={fill} stroke={stroke}
+    strokeWidth={sw} strokeLinecap="round" strokeLinejoin="round">{extra}{d&&<path d={d}/>}</svg>
+);
+const I={
+  check:<SvgIcon d="M20 6 9 17l-5-5"/>,
+  chvL:<SvgIcon d="M15 18 9 12l6-6"/>,
+  chvR:<SvgIcon d="M9 6l6 6-6 6"/>,
+  chvDn:<SvgIcon d="M6 9l6 6 6-6"/>,
+  sparkles:<SvgIcon extra={<><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M5.6 18.4l2.8-2.8M15.6 8.4l2.8-2.8"/></>}/>,
+  download:<SvgIcon extra={<><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></>}/>,
+  upload:<SvgIcon extra={<><path d="M12 21V9M17 14l-5-5-5 5M5 3h14"/></>}/>,
+  loader:<span className="spin" style={{display:"inline-block",width:14,height:14,borderRadius:"50%",border:"2px solid currentColor",borderRightColor:"transparent"}}/>,
+  save:<SvgIcon extra={<><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z"/><path d="M17 21v-8H7v8M7 3v5h8"/></>}/>,
+  printer:<SvgIcon extra={<><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v8H6z"/></>}/>,
+  users:<SvgIcon extra={<><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/><circle cx="9" cy="7" r="4"/></>}/>,
+  cap:<SvgIcon extra={<><path d="M22 10 12 5 2 10l10 5 10-5ZM6 12v5c0 2 3 4 6 4s6-2 6-4v-5"/></>}/>,
+  search:<SvgIcon extra={<><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></>}/>,
+  alert:<SvgIcon extra={<><path d="m12 9v4M12 17h.01"/><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/></>}/>,
+  book:<SvgIcon extra={<><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></>}/>,
+  pen:<SvgIcon extra={<><path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5Z"/></>}/>,
+  wand:<SvgIcon extra={<><path d="m15 4-2 2 6 6 2-2-6-6ZM4 17l9-9M3 21l3-1"/></>}/>,
+  list:<SvgIcon extra={<><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></>}/>,
+  cog:<SvgIcon extra={<><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></>}/>,
+  copy:<SvgIcon extra={<><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></>}/>,
+  trash:<SvgIcon extra={<><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/></>}/>,
+  x:<SvgIcon d="M18 6 6 18M6 6l12 12"/>,
+  plus:<SvgIcon d="M12 5v14M5 12h14"/>,
+};
+
+/* ================== DADOS FIXOS ================== */
+const ROSTER=[
+["ISABELLY VITORIA ALVES DOS SANT","ISABELLY VITORIA ALVES DOS SANTOS","6D"],
+["BERNARDO RIBEIRO REIS","BERNARDO RIBEIRO REIS","6D"],
+["IZABELLA DE SOUZA MOTA","IZABELLA DE SOUZA MOTA","6D"],
+["GRAZIELLY OLIVEIRA DE LIMA","GRAZIELLY OLIVEIRA DE LIMA","6D"],
+["LIVIA OLIVEIRA DE LIMA","LIVIA OLIVEIRA DE LIMA","6D"],
+["MIGUEL GRACIANO DA SILVA","MIGUEL GRACIANO DA SILVA","6D"],
+["MANUELLA VITORIA FERREIRA NORON","MANUELLA VITORIA FERREIRA NORONHA SILVA","6D"],
+["BRUNO YAN SANTANA MARTINS","BRUNO YAN SANTANA MARTINS","6D"],
+["MATHEUS MENEZES MORETTO","MATHEUS MENEZES MORETTO","6D"],
+["LUMA VACILOTO SANTOS","LUMA VACILOTO SANTOS","6C"],
+["NICOLLY DOS SANTOS DE OLIVEIRA","NICOLLY DOS SANTOS DE OLIVEIRA","6C"],
+["ANA CLARA MOREIRA BECKER GALAN","ANA CLARA MOREIRA BECKER GALAN","6C"],
+["ARTHUR WILLIAN DEMAZE","ARTHUR WILLIAN DEMAZE","6C"],
+["GUSTAVO DANTAS FERNANDES","GUSTAVO DANTAS FERNANDES","6C"],
+["LUDMYLA ALCAZAR NOGUEIRA","LUDMYLA ALCAZAR NOGUEIRA","6A"],
+["NOAH RIBEIRO AMARAL","NOAH RIBEIRO AMARAL","6A"],
+["MARCELA DOS REIS SANTOS","MARCELA DOS REIS SANTOS","6A"],
+["GRAZIELLY BECKER","GRAZIELLY BECKER","6A"],
+["GABRIEL HENRIQUE DE CAMPOS","GABRIEL HENRIQUE DE CAMPOS","6A"],
+["ALEXANDRE HENRIQUE MILEZI DOS S","ALEXANDRE HENRIQUE MILEZI DOS SANTOS","6A"],
+["THEO LEANDRO DE OLIVEIRA","THEO LEANDRO DE OLIVEIRA","6B"],
+["GABRIELLA ROCHA DO NASCIMENTO","GABRIELLA ROCHA DO NASCIMENTO","6B"],
+["LIVIA SA FERNANDES","LIVIA SA FERNANDES","6B"],
+["FABRICIO LEON MENDES DO AMOR DI","FABRICIO LEON MENDES DO AMOR DIVINO","6A"],
+["MIGUEL HENRIQUE BORGES DA SILVA","MIGUEL HENRIQUE BORGES DA SILVA","6A"],
+["GABRIEL BERNARDI ARAMBUL MALDON","GABRIEL BERNARDI ARAMBUL MALDONADO","6C"],
+].map(([id,nome,serie])=>({id,nome,serie}));
+
+const ITEM_LABELS={
+7:"Principais gostos e preferências do tutorado",
+8:"Principais virtudes / características positivas do tutorado",
+9:"Principais habilidades do tutorado",
+10:"Os três principais pontos positivos atuais do tutorado",
+11:"O que fazer sobre os pontos positivos atuais do tutorado",
+12:"Principais fragilidades / vulnerabilidades do tutorado",
+13:"Os três principais pontos de atenção",
+14:"O que fazer sobre os pontos de atenção",
+15:"O que NÃO fazer sobre os pontos de atenção",
+16:"Combinados com o tutorado sobre o que fazer e quando fazer",
+17:"Combinados com o tutorado sobre o que NÃO fazer",
+18:"Prioridades para o desenvolvimento acadêmico",
+19:"Combinados sobre o que fazer para melhorar o desenvolvimento acadêmico",
+20:"Prioridades para o desenvolvimento do Protagonismo Juvenil",
+21:"Combinados sobre o que fazer para melhorar o Protagonismo Juvenil",
+22:"Combinados com os educadores sobre o que fazer e o que não fazer",
+};
+
+const COMPONENTES=["ARTE","CIÊNCIAS","EDUCAÇÃO FÍSICA","GEOGRAFIA","HISTÓRIA",
+"LÍNGUA INGLESA","PORTUGUÊS","MATEMÁTICA","PROJETO DE VIDA","TECNOLOGIA","ELETIVA",
+"ORIENTAÇÃO DE ESTUDO PORTUGUÊS","ORIENTAÇÃO DE ESTUDO MATEMÁTICA","EDUCAÇÃO FINANCEIRA"];
+
+/* === SUGESTÕES (chips clicáveis) === */
+const SNIPS={
+  historico:["está na escola desde o 1º ano","veio transferido(a) este ano","mora com a mãe e o irmão","mora com os avós","mudou-se recentemente"],
+  perfilFamilia:["família participativa","mãe acompanha as tarefas","responsável é o(a) avô(ó)","rede de apoio limitada","irmão(ã) também é da escola"],
+  obsGeral:["evolução positiva no bimestre","necessita acompanhamento próximo","participa com regularidade das tutorias","faltou em algumas sessões"],
+  obsRendimento:["melhora gradual nas notas","atenção em Matemática","reforço necessário em Português","desempenho regular em todos os componentes"],
+  item7:["matemática","jogos lógicos","leitura","esportes","tecnologia","trabalho em grupo","atividades artísticas","música"],
+  item8:["responsável","respeitoso(a)","colaborativo(a)","atento(a)","criativo(a)","comprometido(a)","empático(a)","educado(a)"],
+  item9:["raciocínio lógico","expressão escrita","comunicação oral","trabalho em equipe","leitura fluente","criatividade","liderança"],
+  item10:["boa frequência","participa das aulas","cumpre tarefas","respeita combinados","ajuda os colegas","material em ordem"],
+  item11:["valorizar a participação","delegar pequenas lideranças","ampliar desafios","reforçar elogios pontuais","propor projetos extras"],
+  item12:["organização do material","concentração em sala","leitura interpretativa","cálculos básicos","frequência irregular","timidez"],
+  item13:["atrasos frequentes","uso do celular em aula","dificuldade de leitura","conflitos com colegas","falta de material","baixa autoestima"],
+  item14:["acompanhar de perto na aula","combinar prazos curtos","acionar a família","encaminhar à orientação","monitorar pela agenda"],
+  item15:["expor em público","comparar com colegas","rotular o comportamento","ignorar o conflito","punir sem dialogar"],
+  item16:["trazer material todos os dias","usar a agenda diariamente","respeitar a fala do outro","registrar tarefas no caderno","chegar no horário"],
+  item17:["não interromper o colega","não usar celular fora da hora","não faltar sem justificativa","não levar para o lado pessoal"],
+  item18:["leitura e interpretação","operações básicas em matemática","resolução de problemas","produção textual","cálculo mental"],
+  item19:["estudar 20 minutos por dia em casa","revisar a aula no caderno","tirar dúvidas com o tutor","fazer as tarefas até o fim"],
+  item20:["iniciativa em projetos","participação no grêmio","liderança em pequenos grupos","autonomia nos estudos","engajamento nos clubes"],
+  item21:["propor ideia no Clube","apresentar trabalho na turma","ajudar colega com dificuldade","participar de campanha escolar"],
+  item22:["comunicar avanços à família","alinhar estratégias entre tutores","registrar evolução semanal","compartilhar com a coordenação"],
+};
+
+/* === DEFINIÇÃO DE SEÇÕES === */
+const SECTIONS=[
+{id:"ident",titulo:"Identificação",icone:"1",
+ desc:"Dados pessoais e da família do estudante.",
+ fields:[
+   {k:"updateDate",l:"Última atualização (data)",t:"date"},
+   {k:"nascimento",l:"Data de nascimento",t:"date"},
+   {k:"cidade",l:"Cidade onde nasceu",t:"short",ph:"ex.: Capivari - SP"},
+   {k:"endereco",l:"Endereço",t:"short",ph:"rua, número, bairro"},
+   {k:"celular",l:"Celular do estudante",t:"short",ph:"opcional"},
+   {k:"pai",l:"Pai / celular",t:"short"},
+   {k:"mae",l:"Mãe / celular",t:"short"},
+   {k:"irmaos",l:"Irmãos",t:"short"},
+   {k:"outros",l:"Outros responsáveis",t:"short"},
+ ]},
+{id:"hist",titulo:"Histórico & Família",icone:"2",
+ desc:"Itens 3 e 4 — texto corrido. Use os exemplos (chips) ou a IA pra escrever a partir de anotações curtas.",
+ fields:[
+   {k:"historico",l:"3 — Breve histórico do estudante",t:"long",ai:true,snip:true},
+   {k:"perfilFamilia",l:"4 — Breve perfil / características da família",t:"long",ai:true,snip:true},
+ ]},
+{id:"sonhos",titulo:"Sonhos & Projeto de Vida",icone:"3",
+ desc:"Itens 5 e 6. Pode anotar a data ao lado, ex.: 'Ser veterinária — 03/2026'.",
+ fields:[
+   {k:"sonho1",l:"Sonho 1 / data",t:"short"},
+   {k:"sonho2",l:"Sonho 2 / data",t:"short"},
+   {k:"sonho3",l:"Sonho 3 / data",t:"short"},
+   {k:"sonho4",l:"Sonho 4 / data",t:"short"},
+   {k:"pv1",l:"Projeto de Vida 1 / data",t:"short"},
+   {k:"pv2",l:"Projeto de Vida 2 / data",t:"short"},
+   {k:"pv3",l:"Projeto de Vida 3 / data",t:"short"},
+   {k:"pv4",l:"Projeto de Vida 4 / data",t:"short"},
+ ]},
+{id:"datas",titulo:"Datas das Tutorias",icone:"4",
+ desc:"As 4 datas das sessões (cabeçalho do Nível Avançado). Configure os padrões da turma uma vez e aplique a todos.",
+ fields:[
+   {k:"tut1",l:"Data da tutoria 1",t:"date",bulk:true},
+   {k:"tut2",l:"Data da tutoria 2",t:"date",bulk:true},
+   {k:"tut3",l:"Data da tutoria 3",t:"date",bulk:true},
+   {k:"tut4",l:"Data da tutoria 4",t:"date",bulk:true},
+ ]},
+{id:"perfil",titulo:"Perfil do Tutorado",icone:"5",
+ desc:"Itens 7 a 12. Cada item são 3 tópicos curtos. Comece pelo 'Perfil rápido' no topo se preferir.",
+ quick:true,
+ fields:[7,8,9,10,11,12].map(n=>({k:"item"+n,l:n+" — "+ITEM_LABELS[n],t:"triple",ai:true,snip:true})),
+},
+{id:"atencao",titulo:"Atenção & Combinados",icone:"6",
+ desc:"Itens 13 a 22. Pontos de atenção, combinados e prioridades.",
+ quick:true,
+ fields:[13,14,15,16,17,18,19,20,21,22].map(n=>({k:"item"+n,l:n+" — "+ITEM_LABELS[n],t:"triple",ai:true,snip:true,bulk:n>=16})),
+},
+{id:"rend",titulo:"Rendimento Bimestral",icone:"7",
+ desc:"Notas/conceitos por componente em cada bimestre. Deixe em branco o que ainda não fechou.",
+ grid:true,fields:[]},
+{id:"obs",titulo:"Observações",icone:"8",
+ desc:"Campos de observação livres da ficha.",
+ fields:[
+   {k:"obsGeral",l:"Observações (tutoria)",t:"long",ai:true,snip:true},
+   {k:"obsRendimento",l:"Observações (rendimento)",t:"long",ai:true,snip:true},
+ ]},
+];
+
+/* === MAPA DE CÉLULAS (para a planilha oficial) === */
+function buildCellUpdates(d){
+  const u={};
+  const add=(k,v)=>{if(v && String(v).trim()) u[k]=String(v).trim();};
+  add("F5", d.updateDate ? `ùltimas atualizações (datas): ${formatDateBR(d.updateDate)}` : "");
+  add("C8", d.nascimento ? `Data de nascimento: ${formatDateBR(d.nascimento)}` : "");
+  add("D8", d.cidade ? `Cidade onde nasceu: ${d.cidade}` : "");
+  add("E8", d.endereco ? `Endereço: ${d.endereco}` : "");
+  add("F8", d.celular ? `Celular: ${d.celular}` : "");
+  add("C9", d.pai ? `Pai / celular: ${d.pai}` : "");
+  add("D9", d.mae ? `Mãe / celular: ${d.mae}` : "");
+  add("E9", d.irmaos ? `Irmãos: ${d.irmaos}` : "");
+  add("F9", d.outros ? `Outros: ${d.outros}` : "");
+  add("C10", d.historico);
+  add("C11", d.perfilFamilia);
+  ["C","D","E","F"].forEach((col,i)=>{
+    const k="sonho"+(i+1); if(d[k]) add(col+"12", `Sonho ${i+1} / data: ${d[k]}`);
+    const p="pv"+(i+1);    if(d[p]) add(col+"13", `PV ${i+1} / data: ${d[p]}`);
+    const t="tut"+(i+1);   if(d[t]) add(col+"15", formatDateBR(d[t]));
+  });
+  for(let n=7;n<=22;n++){
+    const a=d["item"+n]; if(!Array.isArray(a)) continue;
+    const r=n+9;
+    if(a[0]) add("C"+r,"1- "+a[0]);
+    if(a[1]) add("D"+r,"2- "+a[1]);
+    if(a[2]) add("E"+r,"3- "+a[2]);
+  }
+  add("G7", d.obsGeral);
+  add("G32", d.obsRendimento);
+  if(d.rend){
+    COMPONENTES.forEach((cp,idx)=>{
+      const r=34+idx; const v=d.rend[cp]||[];
+      ["C","D","E","F"].forEach((col,i)=>{ if(v[i] && String(v[i]).trim()) add(col+r, String(v[i]).trim()); });
+    });
+  }
+  return u;
+}
+
+function formatDateBR(s){
+  if(!s) return "";
+  // ISO yyyy-mm-dd -> dd/mm/yyyy
+  const m = String(s).match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if(m) return `${m[3]}/${m[2]}/${m[1]}`;
+  return s;
+}
+
+/* ================== STORAGE ================== */
+const SKEY=id=>"tutoria:aluno:"+id;
+const IKEY="tutoria:indice";
+const TKEY="tutoria:template";
+const DKEY="tutoria:padroes";
+
+async function sGet(k){try{if(!window.storage)return null;const r=await window.storage.get(k);return r?JSON.parse(r.value):null;}catch{return null;}}
+async function sSet(k,v){try{if(!window.storage)return false;await window.storage.set(k,JSON.stringify(v));return true;}catch{return false;}}
+async function sDel(k){try{if(!window.storage)return;await window.storage.delete(k);}catch{}}
+
+/* ================== UTILIDADES ================== */
+function emptyData(){
+  const d={};
+  SECTIONS.forEach(s=>{if(s.grid)return;s.fields.forEach(f=>{d[f.k]=f.t==="triple"?["","",""]:"";});});
+  d.rend={}; COMPONENTES.forEach(c=>d.rend[c]=["","","",""]);
+  return d;
+}
+function countFilled(d){
+  if(!d) return {f:0,t:1};
+  let f=0,t=0;
+  SECTIONS.forEach(s=>{
+    if(s.grid)return;
+    s.fields.forEach(fl=>{t++;
+      if(fl.t==="triple"){ if((d[fl.k]||[]).some(x=>x&&x.trim())) f++; }
+      else if(d[fl.k]&&String(d[fl.k]).trim()) f++;
+    });
+  });
+  t++;
+  if(COMPONENTES.some(c=>(d.rend?.[c]||[]).some(x=>x&&String(x).trim()))) f++;
+  return {f,t};
+}
+
+/* ================== IA ================== */
+async function callAI(prompt){
+  const r=await fetch("https://api.anthropic.com/v1/messages",{
+    method:"POST",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({model:"claude-sonnet-4-20250514",max_tokens:1000,
+      messages:[{role:"user",content:prompt}]}),
+  });
+  const j=await r.json();
+  return (j.content||[]).filter(b=>b.type==="text").map(b=>b.text).join("\n").trim();
+}
+function parseJSON(t){const c=t.replace(/```json/gi,"").replace(/```/g,"").trim();
+  try{return JSON.parse(c);}catch{}const m=c.match(/\{[\s\S]*\}/);if(m){try{return JSON.parse(m[0]);}catch{}}return null;}
+const CTX="Você é tutor(a) do Programa de Ensino Integral (PEI) da rede estadual de São Paulo, "+
+  "preenchendo a FE1 — Ficha de Evolução da Tutoria Individual de um(a) estudante do 6º ano. "+
+  "Escreva em português do Brasil, com tom profissional, pedagógico, respeitoso e centrado no desenvolvimento "+
+  "do estudante. Seja específico e conciso, sem clichês nem juízos negativos sobre a pessoa.";
+async function aiLong(l,n){return await callAI(`${CTX}\nCampo: "${l}".\nAnotações do tutor: "${n}".\nDevolva APENAS o texto final (2-4 frases), sem títulos.`);}
+async function aiTriple(l,n){const j=parseJSON(await callAI(
+  `${CTX}\nCampo: "${l}".\nAnotações: "${n}".\nO campo tem 3 tópicos curtos. `+
+  `Responda APENAS em JSON: {"itens":["...","...","..."]} — cada item com no máx. 12 palavras.`));
+  if(j&&Array.isArray(j.itens)) return j.itens.slice(0,3).map(String); return null;}
+async function aiQuick(nome,serie,n){
+  const keys=[7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22];
+  const list=keys.map(x=>`"item${x}"`).join(", ");
+  return parseJSON(await callAI(
+    `${CTX}\nEstudante: ${nome}, turma ${serie}.\nDescrição do tutor: "${n}".\n`+
+    `Redija a parte avançada da FE1. Responda APENAS em JSON com as chaves: `+
+    `"historico" (2-3 frases), "perfilFamilia" (1-2 frases), `+
+    `${list} (cada um lista de 3 strings, máx. 10 palavras cada), `+
+    `"obsGeral" (1-2 frases). Onde faltar info, escreva algo plausível e pedagógico.`));
+}
+
+/* ================== JSZip — gerar planilha oficial ================== */
+function b64ToAB(b64){const bin=atob(b64);const ab=new ArrayBuffer(bin.length);
+  const v=new Uint8Array(ab);for(let i=0;i<bin.length;i++)v[i]=bin.charCodeAt(i);return ab;}
+function abToB64(ab){const v=new Uint8Array(ab);let s="";
+  for(let i=0;i<v.length;i++)s+=String.fromCharCode(v[i]);return btoa(s);}
+
+function applyCellUpdates(xml,updates){
+  for(const [ref,val] of Object.entries(updates)){
+    const esc=String(val).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+    const re=new RegExp(`<c\\s+r="${ref}"([^>]*?)(\\/>|>[\\s\\S]*?<\\/c>)`,"g");
+    xml=xml.replace(re,(m,attrs)=>{
+      const clean=attrs.replace(/\s+t="[^"]*"/g,"").trim();
+      return `<c r="${ref}"${clean?" "+clean:""} t="inlineStr"><is><t xml:space="preserve">${esc}</t></is></c>`;
+    });
+  }
+  return xml;
+}
+
+async function generateOfficial(tplB64,allData){
+  const zip=await JSZip.loadAsync(b64ToAB(tplB64));
+  const wbXml=await zip.file("xl/workbook.xml").async("string");
+  const relsXml=await zip.file("xl/_rels/workbook.xml.rels").async("string");
+  const nameToRId={};
+  const sheetRe=/<sheet\s+([^/>]*?)\/>/g; let m;
+  while((m=sheetRe.exec(wbXml))){
+    const a=m[1];
+    const nm=a.match(/name="([^"]+)"/), rid=a.match(/r:id="([^"]+)"/);
+    if(nm&&rid) nameToRId[nm[1]]=rid[1];
+  }
+  const ridToPath={};
+  const relRe=/<Relationship\s+([^/>]*?)\/>/g;
+  while((m=relRe.exec(relsXml))){
+    const a=m[1];
+    const id=a.match(/Id="([^"]+)"/), tg=a.match(/Target="([^"]+)"/);
+    if(id&&tg) ridToPath[id[1]]=tg[1];
+  }
+  let count=0;
+  for(const st of ROSTER){
+    const d=allData[st.id]; if(!d) continue;
+    const rid=nameToRId[st.id]; if(!rid) continue;
+    const tg=ridToPath[rid]; if(!tg) continue;
+    const path="xl/"+tg.replace(/^\//,"");
+    const file=zip.file(path); if(!file) continue;
+    let sheetXml=await file.async("string");
+    const updates=buildCellUpdates(d);
+    if(Object.keys(updates).length===0) continue;
+    sheetXml=applyCellUpdates(sheetXml,updates);
+    zip.file(path,sheetXml);
+    count++;
+  }
+  const blob=await zip.generateAsync({type:"blob",compression:"DEFLATE",compressionOptions:{level:6}});
+  return {blob,count};
+}
+
+function downloadBlob(name,blob){
+  const u=URL.createObjectURL(blob);
+  const a=document.createElement("a"); a.href=u; a.download=name; a.click();
+  setTimeout(()=>URL.revokeObjectURL(u),1500);
+}
+
+/* ================== COMPONENTES ================== */
+function Ring({pct}){
+  const full=pct>=100;
+  return <span className={"ring"+(full?" full":"")} style={{"--p":pct}}>
+    <i>{full?I.check:pct+"%"}</i>
+  </span>;
+}
+
+function ChipRow({field,onPick}){
+  const list=SNIPS[field]||[];
+  if(!list.length) return null;
+  return (<div style={{marginTop:9}}>
+    <div className="chip-h">sugestões — clique para inserir:</div>
+    <div className="chips">
+      {list.map(c=><button key={c} className="chip" onClick={()=>onPick(c)}>{c}</button>)}
+    </div>
+  </div>);
+}
+
+function AIBtn({label,value,triple,onChange}){
+  const [open,setOpen]=useState(false), [notes,setNotes]=useState(""), [busy,setBusy]=useState(false), [err,setErr]=useState("");
+  async function run(){
+    if(!notes.trim())return;
+    setBusy(true); setErr("");
+    try{
+      if(triple){ const r=await aiTriple(label,notes);
+        if(r){ onChange([r[0]||"",r[1]||"",r[2]||""]); setOpen(false); setNotes("");}
+        else setErr("Não consegui interpretar. Tente de novo.");
+      } else { const r=await aiLong(label,notes);
+        if(r){ onChange(r); setOpen(false); setNotes("");}
+        else setErr("Resposta vazia. Tente de novo.");
+      }
+    }catch{ setErr("Falha de conexão."); }
+    setBusy(false);
+  }
+  return (<>
+    <button className="btn ai" onClick={()=>setOpen(true)} title="Escrever com IA">
+      {I.sparkles} IA
+    </button>
+    {open&&<div className="modal-bg" onClick={()=>!busy&&setOpen(false)}>
+      <div className="modal" onClick={e=>e.stopPropagation()}>
+        <h3>{I.wand} Escrever com IA</h3>
+        <p className="sub">Campo: <b>{label}</b>. Anote poucas palavras-chave e a IA redige no padrão da FE1.</p>
+        <textarea className="tin" style={{minHeight:110}} value={notes} autoFocus
+          onChange={e=>setNotes(e.target.value)}
+          placeholder="ex.: tímido no início, melhora em dupla, falta material, gosta de jogos"/>
+        {err&&<p style={{color:"var(--accent)",fontSize:12.5,marginTop:10}}>{err}</p>}
+        <div style={{display:"flex",gap:10,marginTop:16}}>
+          <button className="btn acc" onClick={run} disabled={busy||!notes.trim()}>
+            {busy?I.loader:I.sparkles}{busy?" Redigindo…":" Gerar"}
+          </button>
+          <button className="btn gh" onClick={()=>setOpen(false)} disabled={busy}>Cancelar</button>
+        </div>
+      </div>
+    </div>}
+  </>);
+}
+
+function QuickProfile({nome,serie,onApply}){
+  const [open,setOpen]=useState(false), [notes,setNotes]=useState(""), [busy,setBusy]=useState(false), [err,setErr]=useState("");
+  async function run(){
+    if(notes.trim().length<15){ setErr("Escreva um pouco mais."); return; }
+    setBusy(true); setErr("");
+    try{
+      const j=await aiQuick(nome,serie,notes);
+      if(j){ onApply(j); setOpen(false); setNotes(""); }
+      else setErr("Não consegui montar. Reescreva com mais detalhes.");
+    }catch{ setErr("Falha de conexão."); }
+    setBusy(false);
+  }
+  return (<>
+    <div className="quick">
+      <h4>{I.wand} Perfil rápido com IA</h4>
+      <p>Descreva o(a) estudante em poucas frases. A IA preenche de uma vez itens 7 a 22, histórico, perfil da família e observação. Você só revisa e ajusta.</p>
+      <button className="btn acc" onClick={()=>setOpen(true)}>{I.sparkles} Descrever e preencher tudo</button>
+    </div>
+    {open&&<div className="modal-bg" onClick={()=>!busy&&setOpen(false)}>
+      <div className="modal" onClick={e=>e.stopPropagation()}>
+        <h3>{I.wand} Perfil rápido — {nome}</h3>
+        <p className="sub">Conte com suas palavras como é o(a) estudante. Quanto mais concreto, melhor o resultado.</p>
+        <div className="chips" style={{marginBottom:11}}>
+          {["é participativo(a)","tem dificuldade de concentração","muito criativo(a)","tímido(a) com a turma","falta com frequência","líder positivo(a)","precisa de apoio na leitura","gosta de tecnologia","mãe presente","irmão na escola"].map(c=>
+            <span key={c} className="chip" onClick={()=>setNotes(n=>(n?n+", ":"")+c)}>{c}</span>)}
+        </div>
+        <textarea className="tin" style={{minHeight:150}} value={notes} autoFocus
+          onChange={e=>setNotes(e.target.value)}
+          placeholder="ex.: Menino atento, gosta de matemática e jogos. No começo do ano ficava quieto, agora participa mais. Tem dificuldade de organização. Mãe presente, acompanha as tarefas."/>
+        {err&&<p style={{color:"var(--accent)",fontSize:12.5,marginTop:10}}>{err}</p>}
+        <div style={{display:"flex",gap:10,marginTop:16}}>
+          <button className="btn acc" onClick={run} disabled={busy}>
+            {busy?I.loader:I.sparkles}{busy?" Montando…":" Preencher itens 7–22"}
+          </button>
+          <button className="btn gh" onClick={()=>setOpen(false)} disabled={busy}>Cancelar</button>
+        </div>
+      </div>
+    </div>}
+  </>);
+}
+
+function BulkBtn({fieldKey,fieldType,currentValue,onApply}){
+  const [open,setOpen]=useState(false);
+  if(!currentValue || (Array.isArray(currentValue) && !currentValue.some(x=>x&&x.trim())) || (!Array.isArray(currentValue) && !String(currentValue).trim())) return null;
+  return (<div style={{position:"relative",display:"inline-block"}}>
+    <button className="btn sm" onClick={()=>setOpen(o=>!o)} title="Aplicar este valor a outros alunos">{I.copy} aplicar a…</button>
+    {open&&<>
+      <div style={{position:"fixed",inset:0,zIndex:35}} onClick={()=>setOpen(false)}/>
+      <div className="popmenu" style={{right:0,marginTop:4}}>
+        <button onClick={()=>{onApply("all",false);setOpen(false);}}>Todos os alunos (vazios)</button>
+        <button onClick={()=>{onApply("all",true);setOpen(false);}}>Todos os alunos (sobrescrever)</button>
+        {["6A","6B","6C","6D"].map(s=>
+          <button key={s} onClick={()=>{onApply(s,false);setOpen(false);}}>Turma {s} (vazios)</button>)}
+      </div>
+    </>}
+  </div>);
+}
+
+function CopyFromBtn({currentId,allData,sectionKeys,onApply}){
+  const [open,setOpen]=useState(false);
+  const others=ROSTER.filter(r=>r.id!==currentId && allData[r.id] && sectionKeys.some(k=>{
+    const v=allData[r.id][k]; return Array.isArray(v)?v.some(x=>x&&x.trim()):v&&String(v).trim();
+  }));
+  if(others.length===0) return null;
+  return (<>
+    <button className="btn sm" onClick={()=>setOpen(true)}>{I.copy} copiar de outro aluno</button>
+    {open&&<div className="modal-bg" onClick={()=>setOpen(false)}>
+      <div className="modal" onClick={e=>e.stopPropagation()}>
+        <h3>{I.copy} Copiar esta seção de outro aluno</h3>
+        <p className="sub">Você poderá editar tudo depois — útil para irmãos ou perfis parecidos.</p>
+        <div style={{display:"flex",flexDirection:"column",gap:5,maxHeight:340,overflowY:"auto"}}>
+          {others.map(r=>
+            <button key={r.id} className="btn" style={{justifyContent:"flex-start"}}
+              onClick={()=>{onApply(r.id);setOpen(false);}}>
+              <span className="tag">{r.serie}</span> {r.nome}
+            </button>
+          )}
+        </div>
+        <button className="btn gh" style={{marginTop:12}} onClick={()=>setOpen(false)}>Cancelar</button>
+      </div>
+    </div>}
+  </>);
+}
+
+function DefaultsModal({open,onClose,defaults,setDefaults,onApplyAll}){
+  const [d,setD]=useState(defaults);
+  useEffect(()=>setD(defaults),[defaults]);
+  if(!open) return null;
+  const upd=(k,v)=>setD(p=>({...p,[k]:v}));
+  const updT=(k,i,v)=>setD(p=>{const a=[...(p[k]||["","",""])];a[i]=v;return{...p,[k]:a};});
+  function save(){ setDefaults(d); onClose(); }
+  return (<div className="modal-bg" onClick={onClose}>
+    <div className="modal" onClick={e=>e.stopPropagation()} style={{width:680}}>
+      <h3>{I.cog} Padrões da turma — preencha 1 vez, aplique a todos</h3>
+      <p className="sub">Combinados, datas e observações que se repetem para muitos alunos. Aplica só nos campos vazios (não sobrescreve nada que você já escreveu).</p>
+
+      <div className="def-grp">
+        <h4>{I.cap} Datas das tutorias (todas as turmas)</h4>
+        <div style={{display:"grid",gridTemplateColumns:"repeat(2,1fr)",gap:8}}>
+          {[1,2,3,4].map(n=>
+            <input key={n} className="tin" type="date" value={d["tut"+n]||""}
+              onChange={e=>upd("tut"+n,e.target.value)} placeholder={"Tutoria "+n}/>
+          )}
+        </div>
+      </div>
+
+      {[
+        ["item16","16 — Combinados sobre o que fazer e quando"],
+        ["item17","17 — Combinados sobre o que NÃO fazer"],
+        ["item19","19 — Combinados acadêmico"],
+        ["item21","21 — Combinados de Protagonismo Juvenil"],
+        ["item22","22 — Combinados com os educadores"],
+      ].map(([k,l])=>
+        <div className="def-grp" key={k}>
+          <h4>{I.list} {l}</h4>
+          {[0,1,2].map(i=>
+            <input key={i} className="tin" style={{marginBottom:6}} value={d[k]?.[i]||""}
+              onChange={e=>updT(k,i,e.target.value)} placeholder={"Tópico "+(i+1)}/>
+          )}
+        </div>
+      )}
+
+      <div className="def-grp">
+        <h4>{I.pen} Observação base (item Observações)</h4>
+        <textarea className="tin" value={d.obsGeral||""} onChange={e=>upd("obsGeral",e.target.value)}
+          placeholder="Frase de abertura comum para todas as observações (você complementa por aluno depois)."/>
+      </div>
+
+      <div style={{display:"flex",gap:10,flexWrap:"wrap"}}>
+        <button className="btn acc" onClick={save}>{I.save} Salvar padrões</button>
+        <button className="btn sage" onClick={()=>{setDefaults(d); onApplyAll(d,false);}}>{I.plus} Aplicar a todos (vazios)</button>
+        <button className="btn gh" onClick={onClose}>Fechar</button>
+      </div>
+    </div>
+  </div>);
+}
+
+function TemplateLoaderBanner({hasTpl,onLoad,onClear}){
+  const inp=useRef();
+  async function pick(e){
+    const f=e.target.files?.[0]; if(!f) return;
+    const ab=await f.arrayBuffer();
+    const b64=abToB64(ab);
+    onLoad(b64, f.name);
+  }
+  if(hasTpl){
+    return <div className="banner ok">{I.check}
+      <span><b>Planilha original carregada</b> · O botão "Gerar planilha oficial" usa esse arquivo como base.</span>
+      <button className="btn sm" style={{marginLeft:"auto"}} onClick={onClear}>{I.trash} trocar / remover</button>
+    </div>;
+  }
+  return <div className="banner">{I.alert}
+    <span><b>Para gerar a planilha oficial</b>, carregue uma vez o seu arquivo <code>Kelvin_tutoria.xlsx</code>. Ele fica salvo no app.</span>
+    <input type="file" ref={inp} accept=".xlsx" style={{display:"none"}} onChange={pick}/>
+    <button className="btn sm acc" style={{marginLeft:"auto"}} onClick={()=>inp.current?.click()}>{I.upload} carregar planilha original</button>
+  </div>;
+}
+
+/* ================== APP ================== */
+function App(){
+  const [allData,setAllData]=useState({});
+  const [loaded,setLoaded]=useState(false);
+  const [curId,setCurId]=useState(null);
+  const [secIdx,setSecIdx]=useState(0);
+  const [q,setQ]=useState("");
+  const [sideOpen,setSideOpen]=useState(false);
+  const [saveState,setSaveState]=useState("idle");
+  const [noStore,setNoStore]=useState(false);
+  const [tplB64,setTplB64]=useState(null);
+  const [tplName,setTplName]=useState("");
+  const [defaults,setDefaults]=useState({});
+  const [defOpen,setDefOpen]=useState(false);
+  const [genBusy,setGenBusy]=useState(false);
+  const [genMsg,setGenMsg]=useState("");
+  const [showHelp,setShowHelp]=useState(false);
+  const timers=useRef({});
+
+  useEffect(()=>{(async()=>{
+    if(!window.storage){ setNoStore(true); setLoaded(true); return; }
+    const idx=(await sGet(IKEY))||[];
+    const d={};
+    for(const id of idx){ const v=await sGet(SKEY(id)); if(v) d[id]=v; }
+    setAllData(d);
+    const tpl=await sGet(TKEY); if(tpl){ setTplB64(tpl.b64); setTplName(tpl.name||"Kelvin_tutoria.xlsx"); }
+    const def=await sGet(DKEY); if(def) setDefaults(def);
+    setLoaded(true);
+  })();},[]);
+
+  const cur=useMemo(()=>ROSTER.find(r=>r.id===curId),[curId]);
+  const data=curId?(allData[curId]||emptyData()):null;
+
+  const persist=useCallback((id,d)=>{
+    setSaveState("saving");
+    clearTimeout(timers.current[id]);
+    timers.current[id]=setTimeout(async()=>{
+      const ok=await sSet(SKEY(id),d);
+      if(ok){ const idx=(await sGet(IKEY))||[]; if(!idx.includes(id)) await sSet(IKEY,[...idx,id]); }
+      setSaveState(window.storage?"saved":"idle");
+      setTimeout(()=>setSaveState("idle"),1800);
+    },550);
+  },[]);
+
+  function update(id,mut){
+    setAllData(prev=>{
+      const base=prev[id]||emptyData();
+      const next={...base};
+      mut(next);
+      persist(id,next);
+      return {...prev,[id]:next};
+    });
+  }
+  const updateCur=mut=>{ if(curId) update(curId,mut); };
+  const setField=(k,v)=>updateCur(d=>{d[k]=v;});
+  const setTriple=(k,i,v)=>updateCur(d=>{const a=[...(d[k]||["","",""])];a[i]=v;d[k]=a;});
+  const setGrid=(c,i,v)=>updateCur(d=>{const r={...(d.rend||{})};const a=[...(r[c]||["","","",""])];a[i]=v;r[c]=a;d.rend=r;});
+
+  function applyQuickProfile(j){
+    updateCur(d=>{
+      if(j.historico) d.historico=j.historico;
+      if(j.perfilFamilia) d.perfilFamilia=j.perfilFamilia;
+      if(j.obsGeral) d.obsGeral=j.obsGeral;
+      for(let n=7;n<=22;n++){const v=j["item"+n]; if(Array.isArray(v)) d["item"+n]=[v[0]||"",v[1]||"",v[2]||""];}
+    });
+  }
+  function applySnippet(fieldKey,fieldType,snip,index){
+    updateCur(d=>{
+      if(fieldType==="triple"){
+        const a=[...(d[fieldKey]||["","",""])];
+        // Insere no primeiro vazio
+        const pos=a.findIndex(x=>!x||!x.trim());
+        if(pos>=0) a[pos]=snip; else a[2]=(a[2]?a[2]+", ":"")+snip;
+        d[fieldKey]=a;
+      } else {
+        const cur=d[fieldKey]||"";
+        d[fieldKey]=cur?(cur.trim().replace(/[.,;]?$/,"")+(cur.trim().endsWith(".")?" ":". ")+snip+"."):snip+".";
+      }
+    });
+  }
+  function bulkApply(fieldKey,fieldType,value,scope,overwrite){
+    const targets=ROSTER.filter(r=>scope==="all"||r.serie===scope);
+    targets.forEach(t=>{
+      update(t.id,d=>{
+        if(fieldType==="triple"){
+          const cur=d[fieldKey]||["","",""];
+          const has=cur.some(x=>x&&x.trim());
+          if(overwrite||!has){ d[fieldKey]=[value[0]||"",value[1]||"",value[2]||""]; }
+        } else {
+          if(overwrite||!d[fieldKey]||!String(d[fieldKey]).trim()) d[fieldKey]=value;
+        }
+      });
+    });
+  }
+  function applyDefaultsToAll(def,overwrite){
+    ROSTER.forEach(r=>{
+      update(r.id,d=>{
+        [1,2,3,4].forEach(n=>{const k="tut"+n; if(def[k]&&(overwrite||!d[k])) d[k]=def[k];});
+        ["item16","item17","item19","item21","item22"].forEach(k=>{
+          const v=def[k]; if(Array.isArray(v)&&v.some(x=>x&&x.trim())){
+            const cur=d[k]||["","",""];
+            if(overwrite||!cur.some(x=>x&&x.trim())) d[k]=[v[0]||"",v[1]||"",v[2]||""];
+          }
+        });
+        if(def.obsGeral&&(overwrite||!d.obsGeral)) d.obsGeral=def.obsGeral;
+      });
+    });
+  }
+  async function copyFromStudent(targetId){
+    const sec=SECTIONS[secIdx]; if(!sec) return;
+    const src=allData[targetId]; if(!src) return;
+    updateCur(d=>{
+      if(sec.grid){ d.rend={...(src.rend||{})}; return; }
+      sec.fields.forEach(f=>{
+        const v=src[f.k];
+        if(Array.isArray(v)) d[f.k]=[v[0]||"",v[1]||"",v[2]||""];
+        else if(v!==undefined) d[f.k]=v;
+      });
+    });
+  }
+
+  async function loadTemplate(b64,name){
+    setTplB64(b64); setTplName(name);
+    await sSet(TKEY,{b64,name});
+  }
+  async function clearTemplate(){
+    setTplB64(null); setTplName("");
+    await sDel(TKEY);
+  }
+
+  async function generateOutput(){
+    if(!tplB64) return;
+    setGenBusy(true); setGenMsg("");
+    try{
+      const {blob,count}=await generateOfficial(tplB64,allData);
+      downloadBlob(`Kelvin_tutoria_preenchida_${new Date().toISOString().slice(0,10)}.xlsx`,blob);
+      setGenMsg(`Planilha oficial gerada com ${count} aluno(s) preenchido(s).`);
+      setTimeout(()=>setGenMsg(""),5000);
+    }catch(e){
+      setGenMsg("Erro ao gerar: "+(e?.message||"desconhecido"));
+    }
+    setGenBusy(false);
+  }
+  function exportJSON(){
+    const payload={meta:{tutor:"Kelvin Castro da Silva",gerado:new Date().toISOString()},
+      alunos:ROSTER.map(r=>({id:r.id,nome:r.nome,serie:r.serie,campos:allData[r.id]||emptyData()})),
+      padroes:defaults};
+    downloadBlob("tutoria_backup.json", new Blob([JSON.stringify(payload,null,2)],{type:"application/json"}));
+  }
+  function importJSON(e){
+    const f=e.target.files?.[0]; if(!f) return;
+    const r=new FileReader();
+    r.onload=()=>{ try{
+      const j=JSON.parse(r.result);
+      if(j.alunos){
+        const next={};
+        j.alunos.forEach(a=>{if(a.id) next[a.id]=a.campos;});
+        setAllData(next);
+        Object.entries(next).forEach(([id,d])=>persist(id,d));
+        if(j.padroes){ setDefaults(j.padroes); sSet(DKEY,j.padroes); }
+        alert("Backup importado.");
+      }
+    }catch{alert("Arquivo inválido.");}};
+    r.readAsText(f);
+    e.target.value="";
+  }
+  async function saveDefaults(d){ setDefaults(d); await sSet(DKEY,d); }
+  async function resetAll(){
+    if(!confirm("Apagar TODOS os dados de tutoria? (a planilha original carregada será mantida)")) return;
+    const idx=(await sGet(IKEY))||[];
+    for(const id of idx) await sDel(SKEY(id));
+    await sDel(IKEY);
+    setAllData({});
+  }
+
+  async function importMapao(e) {
+    const f = e.target.files?.[0]; if(!f) return;
+    if(typeof XLSX === 'undefined') {
+      alert("Biblioteca XLSX não carregada. Recarregue a página.");
+      return;
+    }
+    const r = new FileReader();
+    r.onload = (evt) => {
+      try {
+        const data = new Uint8Array(evt.target.result);
+        const wb = XLSX.read(data, {type: 'array'});
+        const sheet = wb.Sheets[wb.SheetNames[0]];
+        const json = XLSX.utils.sheet_to_json(sheet, {header: 1});
+        
+        let bimIndex = 0;
+        for(let i=0; i<15; i++) {
+          if(json[i] && json[i][0] === 'Tipo Fechamento:') {
+            const val = String(json[i][1]).toLowerCase();
+            if(val.includes('primeiro')) bimIndex = 0;
+            else if(val.includes('segundo')) bimIndex = 1;
+            else if(val.includes('terceiro')) bimIndex = 2;
+            else if(val.includes('quarto')) bimIndex = 3;
+            break;
+          }
+        }
+        
+        let headerRow = -1;
+        for(let i=0; i<20; i++) {
+          if(json[i] && String(json[i][0]).trim() === 'ALUNO') {
+            headerRow = i;
+            break;
+          }
+        }
+        if(headerRow === -1) {
+          alert("Não foi possível encontrar a linha de cabeçalho 'ALUNO' no Mapão.");
+          return;
+        }
+        
+        const colMap = {};
+        const headers = json[headerRow];
+        for(let c=0; c<headers.length; c++) {
+          if(!headers[c]) continue;
+          const h = String(headers[c]).toUpperCase();
+          if(h.includes('ARTE')) colMap['ARTE'] = c;
+          else if(h.includes('CIENCIAS') || h.includes('CIÊNCIAS')) colMap['CIÊNCIAS'] = c;
+          else if(h.includes('FISICA') || h.includes('FÍSICA')) colMap['EDUCAÇÃO FÍSICA'] = c;
+          else if(h.includes('ELETIVA')) colMap['ELETIVA'] = c;
+          else if(h.includes('GEOGRAFIA')) colMap['GEOGRAFIA'] = c;
+          else if(h.includes('HISTORIA') || h.includes('HISTÓRIA')) colMap['HISTÓRIA'] = c;
+          else if(h.includes('INGLESA')) colMap['LÍNGUA INGLESA'] = c;
+          else if(h.includes('PORTUGUESA') && !h.includes('ESTUDO')) colMap['PORTUGUÊS'] = c;
+          else if(h.includes('MATEMATICA') && !h.includes('ESTUDO')) colMap['MATEMÁTICA'] = c;
+          else if(h.includes('PORTUGUESA') && h.includes('ESTUDO')) colMap['ORIENTAÇÃO DE ESTUDO PORTUGUÊS'] = c;
+          else if(h.includes('MATEMATICA') && h.includes('ESTUDO')) colMap['ORIENTAÇÃO DE ESTUDO MATEMÁTICA'] = c;
+          else if(h.includes('PROJETO DE VIDA')) colMap['PROJETO DE VIDA'] = c;
+          else if(h.includes('TECNOLOGIA')) colMap['TECNOLOGIA'] = c;
+          else if(h.includes('FINANCEIRA')) colMap['EDUCAÇÃO FINANCEIRA'] = c;
+        }
+        
+        let updatedCount = 0;
+        setAllData(prev => {
+          const next = {...prev};
+          for(let rIdx=headerRow+2; rIdx<json.length; rIdx++) {
+            const row = json[rIdx];
+            if(!row || !row[0]) continue;
+            const alunoNome = String(row[0]).trim().toUpperCase();
+            
+            const rosterStud = ROSTER.find(r => r.nome.toUpperCase() === alunoNome);
+            if(rosterStud) {
+              const sid = rosterStud.id;
+              if(!next[sid]) next[sid] = emptyData();
+              const studData = {...next[sid]};
+              if(!studData.rend) studData.rend = {};
+              studData.rend = {...studData.rend};
+              
+              let changed = false;
+              for(const cp of COMPONENTES) {
+                if(colMap[cp] !== undefined) {
+                  const mCol = colMap[cp] + 1;
+                  const nota = row[mCol];
+                  if(nota !== undefined && nota !== null && String(nota).trim() !== "") {
+                    if(!studData.rend[cp]) studData.rend[cp] = ["","","",""];
+                    const arr = [...studData.rend[cp]];
+                    arr[bimIndex] = String(nota);
+                    studData.rend[cp] = arr;
+                    changed = true;
+                  }
+                }
+              }
+              if(changed) {
+                next[sid] = studData;
+                updatedCount++;
+                persist(sid, studData);
+              }
+            }
+          }
+          return next;
+        });
+        
+        alert(`Notas importadas com sucesso para ${updatedCount} alunos no ${bimIndex+1}º Bimestre!`);
+        
+      } catch(err) {
+        console.error(err);
+        alert("Erro ao processar o Mapão: " + err.message);
+      }
+    };
+    r.readAsArrayBuffer(f);
+    e.target.value = "";
+  }
+
+  const groups=useMemo(()=>{
+    const g={};
+    ROSTER.filter(r=>!q||r.nome.toLowerCase().includes(q.toLowerCase()))
+      .forEach(r=>{(g[r.serie]=g[r.serie]||[]).push(r);});
+    return Object.entries(g).sort();
+  },[q]);
+
+  const totalPct=useMemo(()=>{
+    let f=0,t=0; ROSTER.forEach(r=>{const c=countFilled(allData[r.id]); f+=c.f; t+=c.t;});
+    return Math.round((f/t)*100);
+  },[allData]);
+
+  if(!loaded){
+    return <div style={{padding:60,textAlign:"center",color:"var(--muted)"}}>{I.loader} Carregando…</div>;
+  }
+  const sec=SECTIONS[secIdx];
+  const sectionKeys=sec?(sec.grid?["rend"]:sec.fields.map(f=>f.k)):[];
+
+  return (<div className="wrap">
+    <aside className={"side"+(sideOpen?" open":"")}>
+      <div className="brand">
+        <div className="kick">Programa de Ensino Integral</div>
+        <h1>Caderno de Tutoria</h1>
+        <p>FE1 — preenchimento guiado · Tutor: Kelvin C. da Silva</p>
+        <div style={{marginTop:12,display:"flex",alignItems:"center",gap:9}}>
+          <Ring pct={totalPct}/>
+          <span style={{fontSize:12.5,color:"var(--muted)"}}>{totalPct}% do total · {ROSTER.length} alunos</span>
+        </div>
+        <div className={"tpl-st"+(tplB64?" on":"")}>
+          {tplB64?I.check:I.alert}
+          {tplB64?"Planilha original pronta":"Planilha original não carregada"}
+        </div>
+      </div>
+      <div className="searchbox">
+        <span className="si">{I.search}</span>
+        <input placeholder="Buscar aluno…" value={q} onChange={e=>setQ(e.target.value)}/>
+      </div>
+      <div className="roster">
+        {groups.map(([serie,list])=>
+          <div key={serie}>
+            <div className="serie-h">Turma {serie}</div>
+            {list.map(r=>{
+              const c=countFilled(allData[r.id]);
+              const pct=Math.round((c.f/c.t)*100);
+              return <button key={r.id} className={"stud"+(r.id===curId?" on":"")}
+                onClick={()=>{setCurId(r.id);setSecIdx(0);setSideOpen(false);}}>
+                <Ring pct={pct}/>
+                <span className="nm">{r.nome}</span>
+              </button>;
+            })}
+          </div>
+        )}
+      </div>
+      <div className="side-foot">
+        <button className="btn sm" onClick={()=>setDefOpen(true)}>{I.cog} padrões da turma</button>
+        <button className="btn sm acc" onClick={()=>document.getElementById("impMapao").click()}>{I.upload} importar MAPÃO (notas)</button>
+        <input id="impMapao" type="file" accept=".xlsx" style={{display:"none"}} onChange={importMapao}/>
+        <button className="btn sm" onClick={()=>document.getElementById("imp").click()}>{I.upload} importar backup</button>
+        <input id="imp" type="file" accept=".json" style={{display:"none"}} onChange={importJSON}/>
+        <button className="btn sm" onClick={exportJSON}>{I.download} baixar backup</button>
+        <button className="btn sm danger" onClick={resetAll}>{I.trash} apagar dados</button>
+      </div>
+    </aside>
+
+    <main className="main">
+      {noStore && <div className="banner">{I.alert}
+        Este ambiente não salva automaticamente. Faça backup pelo botão "baixar backup" antes de fechar.
+      </div>}
+
+      <TemplateLoaderBanner hasTpl={!!tplB64} onLoad={loadTemplate} onClear={clearTemplate}/>
+
+      {genMsg && <div className={"banner "+(genMsg.startsWith("Erro")?"":"ok")}>{I.check} {genMsg}</div>}
+
+      {!cur ? <div className="empty">
+        <div className="ic">{I.book}</div>
+        <h2>Escolha um aluno para começar</h2>
+        <p>Cada ficha tem 8 etapas curtas. O progresso é salvo sozinho. Quando terminar (ou em qualquer hora), clique em <b>Gerar planilha oficial</b> — sai pronta no formato exato da coordenação.</p>
+        <button className="btn acc menutoggle" style={{marginTop:20}} onClick={()=>setSideOpen(true)}>
+          {I.users} Ver lista de alunos
+        </button>
+      </div> : <>
+        <div className="topbar">
+          <div className="row">
+            <button className="btn menutoggle" onClick={()=>setSideOpen(true)}>{I.users}</button>
+            <div>
+              <h2>{cur.nome}</h2>
+              <span className="meta">FE1 — Ficha de Evolução da Tutoria</span>
+            </div>
+            <span className="tag">{I.cap} {cur.serie}</span>
+            <span className="save">
+              {saveState==="saving" && <>{I.loader} salvando…</>}
+              {saveState==="saved" && <>{I.check} salvo</>}
+              {saveState==="idle" && !noStore && <>{I.save} salva automático</>}
+            </span>
+          </div>
+          {(()=>{const c=countFilled(data); const p=Math.round((c.f/c.t)*100);
+            return <><div className="pbar"><i style={{width:p+"%"}}/></div>
+              <div style={{fontSize:12,color:"var(--muted)",marginTop:6}}>
+                {c.f} de {c.t} blocos preenchidos · {p}%
+              </div></>;})()}
+        </div>
+
+        <div className="steps">
+          {SECTIONS.map((s,i)=>{
+            let done=false;
+            if(s.grid) done=COMPONENTES.some(cp=>(data.rend?.[cp]||[]).some(x=>x&&String(x).trim()));
+            else done=s.fields.length>0 && s.fields.every(f=>f.t==="triple"
+              ?(data[f.k]||[]).some(x=>x&&x.trim()):data[f.k]&&String(data[f.k]).trim());
+            return <button key={s.id} className={"step"+(i===secIdx?" on":"")+(done&&i!==secIdx?" done":"")}
+              onClick={()=>setSecIdx(i)}>
+              <span className="dot">{done?I.check:s.icone}</span>{s.titulo}
+            </button>;
+          })}
+        </div>
+
+        <div className="content">
+          <div className="sec-head" style={{display:"flex",alignItems:"flex-start",gap:14,flexWrap:"wrap"}}>
+            <div style={{flex:1,minWidth:240}}>
+              <h3>{sec.titulo}</h3>
+              <p>{sec.desc}</p>
+            </div>
+            {!sec.grid && <CopyFromBtn currentId={curId} allData={allData} sectionKeys={sectionKeys} onApply={copyFromStudent}/>}
+          </div>
+
+          {sec.quick && <QuickProfile nome={cur.nome} serie={cur.serie} onApply={applyQuickProfile}/>}
+
+          {sec.grid ? <div className="card" style={{overflowX:"auto"}}>
+            <table className="grid-tbl">
+              <thead><tr><th style={{textAlign:"left"}}>Componente</th>
+                <th>1º Bim.</th><th>2º Bim.</th><th>3º Bim.</th><th>4º Bim.</th></tr></thead>
+              <tbody>{COMPONENTES.map(cp=>
+                <tr key={cp}>
+                  <td className="cn">{cp}</td>
+                  {[0,1,2,3].map(i=><td key={i}>
+                    <input value={data.rend?.[cp]?.[i]||""}
+                      onChange={e=>setGrid(cp,i,e.target.value)} placeholder="—"/>
+                  </td>)}
+                </tr>)}
+              </tbody>
+            </table>
+          </div> :
+          sec.fields.map(f=>
+            <div className="card" key={f.k}>
+              <div className="flabel">
+                {I.pen} {f.l}
+                <div className="actions">
+                  {f.ai && <AIBtn label={f.l} triple={f.t==="triple"} value={data[f.k]}
+                    onChange={v=>setField(f.k,v)}/>}
+                  {f.bulk && <BulkBtn fieldKey={f.k} fieldType={f.t} currentValue={data[f.k]}
+                    onApply={(scope,overwrite)=>bulkApply(f.k,f.t,data[f.k],scope,overwrite)}/>}
+                </div>
+              </div>
+              {f.t==="short"&&<input className="tin" value={data[f.k]||""} placeholder={f.ph||""}
+                onChange={e=>setField(f.k,e.target.value)}/>}
+              {f.t==="date"&&<input className="tin" type="date" value={data[f.k]||""}
+                onChange={e=>setField(f.k,e.target.value)}/>}
+              {f.t==="long"&&<textarea className="tin" value={data[f.k]||""}
+                onChange={e=>setField(f.k,e.target.value)}
+                placeholder="Escreva aqui ou use os exemplos abaixo / a IA."/>}
+              {f.t==="triple"&&<div className="triple">
+                {[0,1,2].map(i=><div className="tnum" key={i}>
+                  <b>{i+1}</b>
+                  <input className="tin" value={data[f.k]?.[i]||""}
+                    onChange={e=>setTriple(f.k,i,e.target.value)} placeholder={"Tópico "+(i+1)}/>
+                </div>)}
+              </div>}
+              {f.snip && <ChipRow field={f.k} onPick={s=>applySnippet(f.k,f.t,s)}/>}
+            </div>
+          )}
+        </div>
+
+        <div className="navrow">
+          <button className="btn" disabled={secIdx===0} onClick={()=>setSecIdx(i=>Math.max(0,i-1))}>
+            {I.chvL} Anterior
+          </button>
+          {secIdx<SECTIONS.length-1 ?
+            <button className="btn acc" onClick={()=>setSecIdx(i=>i+1)}>
+              Próxima: {SECTIONS[secIdx+1].titulo} {I.chvR}
+            </button> :
+            <button className="btn acc" onClick={generateOutput} disabled={!tplB64||genBusy}>
+              {genBusy?I.loader:I.download} {genBusy?" Gerando…":" Gerar planilha oficial"}
+            </button>
+          }
+          <div style={{marginLeft:"auto",display:"flex",gap:8,flexWrap:"wrap"}}>
+            <button className="btn sage" onClick={generateOutput} disabled={!tplB64||genBusy}
+              title={tplB64?"Gera o .xlsx no formato exato da coordenação":"Carregue a planilha original primeiro"}>
+              {genBusy?I.loader:I.download} planilha oficial
+            </button>
+            <button className="btn" onClick={()=>setShowHelp(true)}>{I.list} como funciona</button>
+            <button className="btn" onClick={()=>window.print()}>{I.printer}</button>
+          </div>
+        </div>
+      </>}
+    </main>
+
+    <DefaultsModal open={defOpen} onClose={()=>setDefOpen(false)}
+      defaults={defaults} setDefaults={saveDefaults}
+      onApplyAll={(d,ov)=>{applyDefaultsToAll(d,ov);setDefOpen(false);}}/>
+
+    {showHelp&&<div className="modal-bg" onClick={()=>setShowHelp(false)}>
+      <div className="modal" onClick={e=>e.stopPropagation()}>
+        <h3>{I.book} Como funciona</h3>
+        <ol style={{fontSize:13.5,lineHeight:1.8,paddingLeft:20,marginTop:6}}>
+          <li><b>Carregue a planilha original</b> (1 vez só — fica salva no app).</li>
+          <li><b>Configure os padrões da turma</b> (botão na lateral): datas das tutorias, combinados que se repetem. Aplica em massa.</li>
+          <li><b>Preencha aluno por aluno.</b> Use os exemplos (chips), a IA, ou "copiar de outro aluno" (útil pra irmãos).</li>
+          <li><b>Clique em "Gerar planilha oficial"</b>. Sai pronta com a formatação exata do template, todas as 26 abas, pronta pra coordenação.</li>
+        </ol>
+        <p className="sub" style={{marginTop:12}}>Tudo acontece no seu navegador. Os dados ficam no seu aparelho. O backup .json é só uma segurança caso queira levar pra outro computador.</p>
+        <button className="btn acc" style={{marginTop:6}} onClick={()=>setShowHelp(false)}>Entendi</button>
+      </div>
+    </div>}
+  </div>);
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App/>);
+</script>
+</body>
+</html>
